@@ -46,19 +46,20 @@
     }
 
 	a:link {
-  	  : none;
+  	  text-decoration: none;
 	}
 
 	a:visited {
-  	  : none;
+  	  text-decoration: none;
 	}
 
 	a:hover {
   	  text-shadow: #edab1e 1px 0 4px;
+	  text-decoration: none;
 	}
 
 	a:active {
-  	  : none;
+  	  text-decoration: none;
 	}
 
     select, button {
@@ -272,7 +273,7 @@
     select:focus-visible, button:focus-visible, input:focus-visible, .leaflet-marker-icon:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
     .building-hit { display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .building-label { width: 18px; height: 18px; font-size: 0.7rem; }
-    .building-popup a:link, .building-popup a:visited { color: #005696; : none; }
+    .building-popup a:link, .building-popup a:visited { color: #005696; text-decoration: none; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .toast { display: none; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); background: rgba(200,40,40,0.95); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; z-index: 9999; max-width: 90%; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.5); pointer-events: none; }
     .toast.info { background: rgba(0,86,150,0.95); border: 1px solid #edab1e; }
