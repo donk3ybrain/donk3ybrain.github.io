@@ -261,7 +261,6 @@
 	  }
     }
   
-    /* ---- review fixes ---- */
     body { height: 100vh; height: 100dvh; }
     h1.title { margin: 0; }
     .directions h2 { margin: 0 0 0.25rem 0; font-size: 1rem; }
@@ -880,7 +879,6 @@ document.getElementById("locate").addEventListener("click", async () => {
   }
 });
 
-// ---- helpers -------------------------------------------------------------
 const metaEl = document.getElementById("meta");
 const stepsEl = document.getElementById("steps");
 
@@ -948,7 +946,7 @@ function beginNavigation(mode) {
 }
 
 function stopNavigation() {
-  navSession++;                       // invalidates any in-flight routing requests
+  navSession++;
   navigationActive = false;
   navMode = null;
   rerouting = false;
@@ -978,13 +976,12 @@ map.on("dragstart", () => {
   if (autoCenterEnabled) { autoCenterToggle.checked = false; autoCenterEnabled = false; }
 });
 
-// ---- Go button -----------------------------------------------------------
 goBtn.addEventListener("click", async () => {
   const startBuilding = startSel.value;
   const endBuilding = endSel.value;
   if (!startBuilding || !endBuilding) return;
 
-  stopNavigation();                   // ends any previous navigation first
+  stopNavigation();
   const session = navSession;
   const stale = () => session !== navSession;
   routingBusy = true;
@@ -1043,8 +1040,6 @@ async function walkFromLocation(startCoords, endBuilding, stale) {
   map.setView(startCoords, 18);
   setStatus("Finding walking route...");
 
-  // Reuse a precomputed route only if the user is standing at its start entrance;
-  // otherwise route live from the real position so the directions match reality.
   let pick = null;
   Object.keys(BUILDING_GROUPS).forEach(name => {
     const c = ROUTE_TABLE.entrancePairs[`${name}|${endBuilding}`];
@@ -1106,7 +1101,6 @@ async function driveThenWalk(startCoords, endBuilding, stale) {
   beginNavigation("driving");
 }
 
-// ---- live navigation -----------------------------------------------------
 function handleLiveUpdate(coords, accuracy) {
   if (!navigationActive) return;
   placeUserMarker(coords);
@@ -1166,7 +1160,6 @@ async function handleWalkingUpdate(coords, accuracy) {
   lastRerouteTime = now;
   lastRerouteCoords = coords;
 
-  // On-route: snap and trim locally (no network call).
   if (currentRouteGeometry && currentRouteGeometry.coordinates.length > 1) {
     const { segmentIndex, snapPoint, distanceFromRoute } = snapToRoute(coords, currentRouteGeometry);
     if (distanceFromRoute < OFF_ROUTE_THRESHOLD) {
@@ -1178,7 +1171,7 @@ async function handleWalkingUpdate(coords, accuracy) {
       updateMetaFromGeometry(trimmed);
       if (currentRouteSteps) {
         const remaining = remainingSteps(currentRouteSteps, traveledMeters);
-        if (remaining.length && remaining[0] !== lastFirstStep) {   // only redraw when the current step changes
+        if (remaining.length && remaining[0] !== lastFirstStep) {
           lastFirstStep = remaining[0];
           renderStepsOnly(remaining);
           announce("Next: " + remaining[0].instruction);
@@ -1188,7 +1181,6 @@ async function handleWalkingUpdate(coords, accuracy) {
     }
   }
 
-  // Off-route: ask the routing API (one request at a time; stale replies are dropped).
   if (!endMarker) return;
   const session = navSession;
   rerouting = true;
