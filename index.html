@@ -722,7 +722,7 @@ async function getRoute(start, end, profile = "foot-walking") {
   let res;
   try {
     res = await fetch(
-      `https://broken-truth-6a9a.dan-5e4.workers.dev/route?profile=${profile}`,
+      `https://broken-truth-6a9a.dan-5e4.workers.dev/route?profile=${profile}`, // cloudflare worker holds the secret ORS key and prevents usage outside of donk3ybrain.github.io
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -753,9 +753,6 @@ let pendingWalkTarget = null;
 let currentRouteGeometry = null;
 let walkingSpeedMps       = 1.4;
 
-// Tracks the step list for the currently-active walking leg, plus how much
-// of it has been walked so far, so the directions list can be advanced as
-// the route is trimmed locally (without a fresh API call per GPS update).
 let currentRouteSteps = null;
 let traveledMeters = 0;
 
@@ -801,8 +798,6 @@ function renderStepsOnly(steps) {
   });
 }
 
-// Drops steps that have already been fully walked, based on cumulative
-// distance along the route vs. distance traveled so far.
 function remainingSteps(steps, traveled) {
   let acc = 0;
   const remaining = [];
@@ -1147,7 +1142,6 @@ const OFF_ROUTE_THRESHOLD = 25;
 async function handleWalkingUpdate(coords, accuracy) {
   if (endMarker) {
     const dest = endMarker.getLatLng();
-    // GPS is rarely accurate to 10 m, so widen the arrival radius with the reported accuracy.
     const arrival = Math.max(DEST_ARRIVAL_METERS, Math.min(30, accuracy || 0));
     if (dist(coords, [dest.lat, dest.lng]) < arrival) { handleArrival(); return; }
   }
