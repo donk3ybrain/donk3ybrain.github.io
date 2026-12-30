@@ -491,7 +491,6 @@ let privacyNoted = false;
 startSel.addEventListener("change", () => {
   if (startSel.value === "_current" && !privacyNoted) {
     privacyNoted = true;
-    showToast("“Use My Location” sends your position to a routing service to calculate directions.", { type: "info", duration: 8000 });
   }
 });
 
